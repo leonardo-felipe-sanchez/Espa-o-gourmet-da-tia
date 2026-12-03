@@ -14,7 +14,7 @@ import { UmBolo } from "../componentes/pagina/MeuBolo";
 import { API_URL } from "../services/api";
 
 export async function produtosLoader() {
-  const response = await fetch(`${API_URL}/produtos`);
+  const response = await fetch(`http://${API_URL}/produtos`);
   if (!response.ok) throw new Error("Erro ao carregar");
   return response.json();
 }
@@ -35,7 +35,7 @@ export async function categoriasLoader({ params }) {
 
 export async function umProdutoLoader({ params }) {
   const response = await fetch(
-    `${API_URL}/produtos/${params.produtoId}`,
+    `http://${API_URL}/produtos/${params.produtoId}`,
   );
 
   if (!response.ok) throw new Error("Produto não encontrado");
@@ -47,7 +47,7 @@ export async function umProdutoLoader({ params }) {
 export async function editarAction({ request, params }) {
   const formData = await request.formData();
 
-  await fetch(`${API_URL}/produtos/${params.produtoId}`, {
+  await fetch(`http://${API_URL}/produtos/${params.produtoId}`, {
     method: "PATCH",
     body: formData,
   });
@@ -59,7 +59,7 @@ export async function criarAction({ request }) {
   const formData = await request.formData();
 
   try {
-    const response = await fetch(`${API_URL}/produtos`, {
+    const response = await fetch(`http://${API_URL}/produtos`, {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${localStorage.getItem("accessToken")}`,
@@ -93,7 +93,7 @@ export async function criarBolo({ request }){
    console.log(formData)
 
   try {
-    const response = await fetch(`${API_URL}/bolo-personalizado`, {
+    const response = await fetch(`http://${API_URL}/bolo-personalizado`, {
       method: "POST",
       body: formData,
     });
@@ -178,7 +178,7 @@ export async function loginAction({ request }) {
     let response 
     if (isAdmin) {
       console.log("entrou")
-      response = await fetch(`${API_URL}/api/admin/usuario/login`, {
+      response = await fetch(`http://${API_URL}/api/admin/usuario/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -188,7 +188,7 @@ export async function loginAction({ request }) {
     }
     else {
           // 2. Fazer requisição ao backend
-    response = await fetch(`${API_URL}/api/usuario`, {
+    response = await fetch(`http://${API_URL}/api/usuario`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -252,7 +252,7 @@ export async function singupAction({ request }) {
 
     console.log("Tentando criar usuário com:", email);
 
-    const response = await fetch(`${API_URL}/api/usuario/registrar`, {
+    const response = await fetch(`http://${API_URL}/api/usuario/registrar`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -356,7 +356,7 @@ export async function criarBoloAction({ request }) {
     if (topper) novoFormData.append("topper", topper);
 
     // ✅ IMPORTANTE: Enviar com token no header
-    const response = await fetch(`z://${API_URL}/bolo-personalizado`, {
+    const response = await fetch(`http://${API_URL}/bolo-personalizado`, {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${token}`,
