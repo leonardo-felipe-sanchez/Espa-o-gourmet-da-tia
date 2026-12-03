@@ -9,7 +9,6 @@ import { BoloPersonalizado } from "../componentes/pagina/BoloPersonalizado";
 import { ListaBolo } from "../componentes/pagina/ListaBolo";
 import {Login} from "../componentes/pagina/Login";
 import { Cadastro } from "../componentes/pagina/Cadastro";
-import { SignUpTeste } from "../componentes/pagina/SingUpTeste";
 import { UmBolo } from "../componentes/pagina/MeuBolo";
 import { API_URL } from "../services/api";
 
